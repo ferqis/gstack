@@ -1,0 +1,2 @@
+# log.sh RUN [PATTERN]
+for j in $(gh run view $1 --json jobs --jq '.jobs[]|select(.status=="completed")|.databaseId'); do echo "##### $j $(gh run view $1 --json jobs --jq ".jobs[]|select(.databaseId==$j)|.name[0:30]+\" \"+.conclusion")"; gh run view --job $j --log 2>/dev/null | cut -f3- | sed 's/^[^ ]* //' > ~/.capy/work/$j.log; grep -E "${2:-PROOF|old install|^exit }" ~/.capy/work/$j.log | cut -c1-260; done
